@@ -311,6 +311,7 @@ footer strong{color:var(--gold-light)}
   <button class="nav-item" onclick="showTab('gioithieu')">Giới thiệu</button>
   <button class="nav-item" onclick="showTab('sanpham')">Sản phẩm</button>
   <button class="nav-item" onclick="showTab('banggia')">Bảng giá</button>
+  <button class="nav-item" onclick="showTab('giasi')" style="color:var(--gold);font-weight:700">🔐 Giá sỉ</button>
   <button class="nav-item" onclick="showTab('tintuc')">Tin tức</button>
   <button class="nav-item" onclick="showTab('tuyendung')">Tuyển dụng</button>
   <button class="nav-item" onclick="showTab('lienhe')">Liên hệ</button>
@@ -493,6 +494,16 @@ footer strong{color:var(--gold-light)}
     <p class="section-sub">Giá có thể thay đổi theo thị trường. Liên hệ để được báo giá chính xác nhất.</p>
     <div id="banggia-table-content" style="margin-top:2rem"></div>
     <p style="font-size:0.78rem;color:var(--text-muted);margin-top:1rem;text-align:center">📞 Giá cập nhật mỗi tuần — liên hệ trực tiếp để nhận báo giá mới nhất</p>
+  </div>
+</div>
+
+<div id="tab-giasi" style="display:none;background:var(--green-light);padding:5rem 1.5rem">
+  <div style="max-width:620px;margin:0 auto;text-align:center">
+    <div class="section-eyebrow">Dành cho khách mối</div>
+    <h2 class="section-title">Giá sỉ &amp; mã sản phẩm</h2>
+    <p class="section-sub">Khách sỉ đăng nhập bằng tài khoản được cấp để xem mã sản phẩm và giá riêng của mình.</p>
+    <a href="https://gia.gaolocvang.vn" style="display:inline-block;margin-top:1.5rem;background:var(--gold);color:#fff;padding:14px 32px;border-radius:999px;font-weight:700;text-decoration:none;font-size:1rem">🔐 Đăng nhập xem giá</a>
+    <p style="font-size:0.8rem;color:var(--text-muted);margin-top:1.25rem">Chưa có tài khoản? Liên hệ cửa hàng để được cấp tên đăng nhập và mật khẩu.</p>
   </div>
 </div>
 
@@ -826,8 +837,8 @@ function renderBangGia(){
 }
 
 function showTab(tab){
-  const allTabs = ['gioithieu','sanpham','banggia','tintuc','tuyendung','lienhe'];
-  const labels = {trangchu:'Trang chủ',gioithieu:'Giới thiệu',sanpham:'Sản phẩm',banggia:'Bảng giá',tintuc:'Tin tức',tuyendung:'Tuyển dụng',lienhe:'Liên hệ'};
+  const allTabs = ['gioithieu','sanpham','banggia','giasi','tintuc','tuyendung','lienhe'];
+  const labels = {trangchu:'Trang chủ',gioithieu:'Giới thiệu',sanpham:'Sản phẩm',banggia:'Bảng giá',giasi:'Giá sỉ',tintuc:'Tin tức',tuyendung:'Tuyển dụng',lienhe:'Liên hệ'};
 
   if(tab==='trangchu'){
     allTabs.forEach(t=>{
