@@ -283,6 +283,35 @@ footer strong{color:var(--gold-light)}
   .stat:last-child{border-bottom:none}
   .contact-grid{grid-template-columns:1fr}
 }
+
+/* ===== TRANG CHU SINH DONG ===== */
+#tab-trangchu{padding:2.5rem 1.2rem 3rem;background:var(--cream)}
+.home-in{max-width:1000px;margin:0 auto}
+.home-h{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--green-dark);text-align:center;margin:0 0 .3rem}
+.home-s{text-align:center;color:var(--text-muted);font-size:.9rem;margin-bottom:1.6rem}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tile{background:#fff;border:1px solid #efe7cc;border-radius:16px;padding:22px 10px;text-align:center;cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.tile:hover,.tile:active{transform:translateY(-5px);box-shadow:0 10px 24px rgba(200,134,10,.22)}
+.tile .ic{font-size:2.1rem;display:block;margin-bottom:8px}
+.tile b{display:block;color:var(--green-dark);font-size:.95rem}
+.tile small{color:var(--text-muted);font-size:.75rem}
+.tile.vip{background:linear-gradient(135deg,var(--gold),#e0a22a);border:none}
+.tile.vip b,.tile.vip small{color:#fff}
+.car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;margin-top:2.4rem;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.slide{flex:0 0 72%;max-width:260px;scroll-snap-align:center;background:#fff;border-radius:16px;overflow:hidden;border:1px solid #efe7cc;cursor:pointer}
+.slide .ph{height:110px;display:flex;align-items:center;justify-content:center;font-size:3rem}
+.slide div.tx{padding:12px 14px}
+.slide b{color:var(--green-dark);display:block;font-size:.95rem}
+.slide small{color:var(--text-muted);font-size:.78rem}
+.cta{margin-top:2rem;background:var(--green-dark);border-radius:18px;padding:26px 18px;text-align:center;color:#fff}
+.cta h3{font-family:'Playfair Display',serif;color:var(--gold-light);margin:0 0 6px;font-size:1.25rem}
+.cta a{display:inline-block;margin-top:12px;background:var(--gold-light);color:var(--green-dark);font-weight:700;padding:12px 28px;border-radius:999px;text-decoration:none}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.rv.on{opacity:1;transform:none}
+.zfab{position:fixed;right:16px;bottom:18px;z-index:200;background:#0068ff;color:#fff;font-weight:700;text-decoration:none;padding:13px 18px;border-radius:999px;box-shadow:0 6px 18px rgba(0,104,255,.45);animation:pul 2.4s infinite}
+@keyframes pul{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@media(min-width:700px){.tiles{grid-template-columns:repeat(6,1fr)}.slide{flex-basis:230px}}
 </style>
 </head>
 <body>
@@ -293,7 +322,7 @@ footer strong{color:var(--gold-light)}
   <p class="hero-sub">Cung cấp các loại gạo đặc sản, gạo thông thường và phụ phẩm lúa gạo — thẳng từ vùng lúa Bạc Liêu.</p>
   </section>
 
-<div style="width:100%;position:relative;overflow:hidden;height:420px;margin-top:0">
+<div style="width:100%;position:relative;overflow:hidden;height:260px;margin-top:0">
   <img src="tranh-canh-dong.jpg" alt="Cánh đồng lúa Bạc Liêu" style="width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block"/>
   <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(26,58,26,0.1) 0%,rgba(26,58,26,0) 40%,rgba(26,58,26,0.55) 100%)"></div>
 
@@ -316,6 +345,36 @@ footer strong{color:var(--gold-light)}
   <button class="nav-item" onclick="showTab('tuyendung')">Tuyển dụng</button>
   <button class="nav-item" onclick="showTab('lienhe')">Liên hệ</button>
 </div>
+
+<div id="tab-trangchu">
+  <div class="home-in">
+    <h2 class="home-h rv">Bạn muốn xem gì?</h2>
+    <p class="home-s rv">Chạm vào một ô để vào thẳng mục cần tìm</p>
+    <div class="tiles">
+      <div class="tile rv" onclick="showTab('gioithieu')"><span class="ic">🏡</span><b>Giới thiệu</b><small>Câu chuyện</small></div>
+      <div class="tile rv" onclick="showTab('sanpham')"><span class="ic">🌾</span><b>Sản phẩm</b><small>Gạo &amp; phụ phẩm</small></div>
+      <div class="tile rv" onclick="showTab('banggia')"><span class="ic">💰</span><b>Bảng giá</b><small>Tham khảo</small></div>
+      <div class="tile vip rv" onclick="showTab('giasi')"><span class="ic">🔐</span><b>Giá sỉ</b><small>Khách mối đăng nhập</small></div>
+      <div class="tile rv" onclick="showTab('tintuc')"><span class="ic">📰</span><b>Tin tức</b><small>Mới nhất</small></div>
+      <div class="tile rv" onclick="showTab('lienhe')"><span class="ic">📞</span><b>Liên hệ</b><small>Đặt hàng</small></div>
+    </div>
+    <h2 class="home-h rv" style="margin-top:2.6rem">Sản phẩm nổi bật</h2>
+    <p class="home-s rv" style="margin-bottom:0">Vuốt sang ngang để xem thêm</p>
+    <div class="car" id="car">
+      <div class="slide" onclick="showTab('sanpham')"><div class="ph" style="background:#fffbea">🌾</div><div class="tx"><b>Gạo thơm đặc sản</b><small>ST24, ST25, Nàng Hoa…</small></div></div>
+      <div class="slide" onclick="showTab('sanpham')"><div class="ph" style="background:#e8f5e3">🍚</div><div class="tx"><b>Gạo thông thường</b><small>OM5451, IR504, OM18…</small></div></div>
+      <div class="slide" onclick="showTab('sanpham')"><div class="ph" style="background:#fdeaea">🌰</div><div class="tx"><b>Gạo lứt thực dưỡng</b><small>Lứt đỏ, lứt đen, huyết rồng</small></div></div>
+      <div class="slide" onclick="showTab('sanpham')"><div class="ph" style="background:#f3efe0">🥣</div><div class="tx"><b>Gạo nếp</b><small>Nếp ngỗng, nếp bắc</small></div></div>
+      <div class="slide" onclick="showTab('sanpham')"><div class="ph" style="background:#eef3e0">🐔</div><div class="tx"><b>Phụ phẩm chăn nuôi</b><small>Tấm, cám, trấu…</small></div></div>
+    </div>
+    <div class="cta rv">
+      <h3>Cần báo giá nhanh?</h3>
+      <div style="font-size:.9rem;opacity:.9">Nhắn Zalo, trả lời trong ngày</div>
+      <a href="https://zalo.me/0962120839" target="_blank">💬 Nhắn Zalo ngay</a>
+    </div>
+  </div>
+</div>
+<a class="zfab" href="https://zalo.me/0962120839" target="_blank">💬 Zalo</a>
 
 <!-- GIỚI THIỆU -->
 <div class="gioithieu-wrap" id="tab-gioithieu">
@@ -840,10 +899,12 @@ function showTab(tab){
   const allTabs = ['gioithieu','sanpham','banggia','giasi','tintuc','tuyendung','lienhe'];
   const labels = {trangchu:'Trang chủ',gioithieu:'Giới thiệu',sanpham:'Sản phẩm',banggia:'Bảng giá',giasi:'Giá sỉ',tintuc:'Tin tức',tuyendung:'Tuyển dụng',lienhe:'Liên hệ'};
 
+  const home=document.getElementById('tab-trangchu');
+  if(home) home.style.display=(tab==='trangchu')?'block':'none';
   if(tab==='trangchu'){
     allTabs.forEach(t=>{
       const el=document.getElementById('tab-'+t);
-      if(el) el.style.display='block';
+      if(el) el.style.display='none';
     });
   } else {
     allTabs.forEach(t=>{
@@ -868,6 +929,20 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
     if(t)t.scrollIntoView({behavior:'smooth'});
   });
 });
+
+(function(){
+  showTab('trangchu');
+  window.scrollTo(0,0);
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+  document.querySelectorAll('.stat-num').forEach(el=>{
+    const n=parseInt(el.textContent),suf=el.textContent.replace(/[0-9]/g,'');let c=0;
+    const t=setInterval(()=>{c+=Math.max(1,Math.ceil(n/25));if(c>=n){c=n;clearInterval(t)}el.textContent=c+suf},45);
+  });
+  const car=document.getElementById('car');let i=0;
+  setInterval(()=>{if(!car||document.getElementById('tab-trangchu').style.display==='none')return;
+    const w=car.firstElementChild.offsetWidth+14;i=(i+1)%car.children.length;car.scrollTo({left:i*w,behavior:'smooth'})},3500);
+})();
 </script>
 </body>
 </html>
