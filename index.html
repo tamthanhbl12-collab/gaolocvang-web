@@ -957,5 +957,15 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
   });
 })();
 </script>
+<script>
+/* Ten mien trungluagao: chi mo muc Gia si, cac muc mat tien khong hoat dong */
+(function(){var h=location.hostname.replace(/^www\./,'');
+ document.querySelectorAll('a[href="https://gia.gaolocvang.vn"]').forEach(function(a){a.href='https://gia.'+h});
+ if(h.indexOf('trungluagao')<0)return;
+ var st=document.createElement('style');st.textContent='body.luagao .tile:not(.vip){opacity:.35;pointer-events:none;filter:grayscale(1)}body.luagao .home-s,body.luagao .nav,body.luagao .zfab{display:none!important}';document.head.appendChild(st);
+ document.body.classList.add('luagao');
+ var _s=window.showTab;window.showTab=function(t){if(t!=='trangchu'&&t!=='giasi')return;return _s.apply(this,arguments)};
+})();
+</script>
 </body>
 </html>
